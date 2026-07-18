@@ -1,0 +1,17 @@
+version: "3"
+
+tasks:
+  hub:models:
+    desc: List recommended Hugging Face models for the banner stack
+    cmds:
+      - "{{.PYTHON}} novabanner.hub list-models"
+
+  hub:datasets:
+    desc: List recommended Hugging Face datasets for the banner stack
+    cmds:
+      - "{{.PYTHON}} novabanner.hub list-datasets"
+
+  hub:toxicity-risk:
+    desc: Explain the current synthetic toxicity_risk field
+    cmds:
+      - "{{.PYTHON}} novabanner.hub explain-toxicity-risk"

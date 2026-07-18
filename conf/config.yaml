@@ -1,0 +1,40 @@
+defaults:
+  - data: default
+  - profiler: simple
+  - prompt_model: template
+  - generator: simulated_diffusion
+  - quality_filter: hard_constraints
+  - reward_model: online_logistic
+  - policy: thompson
+  - simulator: synthetic_click
+  - constrained_scorer: noop
+  - uplift_model: noop
+  - acquisition: noop
+  - _self_
+
+seed: 42
+
+features:
+  constrained_optimization:
+    enabled: false
+  causal_uplift:
+    enabled: false
+    reward_blend: 0.30
+  active_learning:
+    enabled: false
+    bonus_weight: 0.25
+
+experiment:
+  num_rounds: 1200
+  prompts_per_round: 3
+  candidates_per_prompt: 4
+  top_k: 5
+  bootstrap_samples: 200
+  bootstrap_seed: 42
+  holdout_ratio: 0.15
+  update_reward_model_online: true
+  report_name: report.json
+  logs_name: events.jsonl
+  output_root: outputs
+  multirun_root: multirun
+  output_dir: ""

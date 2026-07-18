@@ -1,0 +1,3 @@
+_target_: novabanner.components.policies.EpsilonGreedyPolicy
+epsilon: 0.15
+seed: ${seed}

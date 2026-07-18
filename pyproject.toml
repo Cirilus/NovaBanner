@@ -1,0 +1,30 @@
+[project]
+name = "novabanner"
+version = "0.1.0"
+description = "Experimental pipeline for personalized banner generation and optimization"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+  "hydra-core>=1.3.2,<2.0",
+  "matplotlib>=3.10.9",
+  "numpy>=2.4.4",
+  "openpyxl>=3.1.5",
+  "pandas>=3.0.2",
+  "psutil>=7.2.2",
+  "scipy>=1.17.1",
+  "seaborn>=0.13.2",
+]
+
+[project.optional-dependencies]
+hf = [
+  "accelerate",
+  "datasets",
+  "diffusers",
+  "Pillow",
+  "safetensors",
+  "torch",
+  "transformers",
+]
+
+[tool.uv]
+package = false

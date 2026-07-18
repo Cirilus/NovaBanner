@@ -1,0 +1,15 @@
+_target_: novabanner.components.prompt_models.TemplatePromptModel
+ctas:
+  - "Купить сейчас"
+  - "Узнать больше"
+  - "Получить скидку"
+fallback_styles:
+  - minimal
+  - vibrant
+  - editorial
+fallback_tones:
+  - confident
+  - friendly
+  - informative
+max_keywords: 4
+seed: ${seed}

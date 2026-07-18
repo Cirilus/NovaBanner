@@ -1,0 +1,12 @@
+_target_: novabanner.components.constrained.LagrangianConstraintScorer
+min_brand_score: 0.60
+min_readability: 0.60
+min_clip_similarity: 0.55
+max_toxicity_risk: 0.30
+lambda_brand: 1.2
+lambda_readability: 1.0
+lambda_clip: 0.8
+lambda_toxicity: 1.4
+strict_feasible_only: false
+adaptive_lagrange: false
+adaptation_rate: 0.01

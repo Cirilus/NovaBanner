@@ -1,0 +1,6 @@
+_target_: novabanner.components.generators.SimulatedDiffusionGenerator
+quality_noise: 0.12
+clip_noise: 0.10
+readability_noise: 0.11
+brand_noise: 0.09
+seed: ${seed}

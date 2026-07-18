@@ -1,0 +1,21 @@
+version: "3"
+
+tasks:
+  run:
+    desc: Run pipeline with default config
+    cmds:
+      - "{{.PYTHON}} novabanner.main"
+
+  baseline:
+    desc: Run strict baseline (A/B/C disabled)
+    cmds:
+      - "{{.PYTHON}} novabanner.main features.constrained_optimization.enabled=false features.causal_uplift.enabled=false features.active_learning.enabled=false"
+
+  test:
+    desc: Run unit tests
+    cmds:
+      - uv run python -m unittest discover -s tests -v
+
+  check:
+    desc: Run the public repository checks
+    deps: [test]

@@ -1,0 +1,5 @@
+_target_: novabanner.components.acquisition.UncertaintyDiversityAcquisition
+uncertainty_weight: 0.25
+novelty_weight: 0.20
+random_explore_weight: 0.03
+seed: ${seed}

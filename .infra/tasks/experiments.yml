@@ -1,0 +1,32 @@
+version: "3"
+
+tasks:
+  feature:a:
+    desc: Run with constrained optimization (A)
+    cmds:
+      - "{{.PYTHON}} novabanner.main features.constrained_optimization.enabled=true constrained_scorer=lagrangian features.causal_uplift.enabled=false features.active_learning.enabled=false"
+
+  feature:ab:
+    desc: Run with constrained optimization + causal uplift (A+B)
+    cmds:
+      - "{{.PYTHON}} novabanner.main features.constrained_optimization.enabled=true constrained_scorer=lagrangian features.causal_uplift.enabled=true uplift_model=segment_control features.active_learning.enabled=false"
+
+  feature:abc:
+    desc: Run with constrained optimization + causal uplift + active learning (A+B+C)
+    cmds:
+      - "{{.PYTHON}} novabanner.main features.constrained_optimization.enabled=true constrained_scorer=lagrangian features.causal_uplift.enabled=true uplift_model=segment_control features.active_learning.enabled=true acquisition=uncertainty_diversity"
+
+  ablation:
+    desc: Run ablation matrix (noop vs enabled for A/B/C)
+    cmds:
+      - "{{.PYTHON}} novabanner.main --multirun experiment.num_rounds=400 features.constrained_optimization.enabled=true features.causal_uplift.enabled=true features.active_learning.enabled=true constrained_scorer=noop,lagrangian uplift_model=noop,segment_control acquisition=noop,uncertainty_diversity"
+
+  real:criteo:baseline:
+    desc: Run replay pipeline on Criteo dataset (baseline)
+    cmds:
+      - "{{.PYTHON}} novabanner.main data=criteo_uplift_replay generator=criteo_action features.constrained_optimization.enabled=false features.causal_uplift.enabled=false features.active_learning.enabled=false experiment.num_rounds=100000"
+
+  real:criteo:abc:
+    desc: Run replay pipeline on Criteo dataset with A+B+C
+    cmds:
+      - "{{.PYTHON}} novabanner.main data=criteo_uplift_replay generator=criteo_action features.constrained_optimization.enabled=true constrained_scorer=lagrangian features.causal_uplift.enabled=true uplift_model=segment_control features.active_learning.enabled=true acquisition=uncertainty_diversity experiment.num_rounds=100000"

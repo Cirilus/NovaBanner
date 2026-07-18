@@ -1,0 +1,7 @@
+_target_: novabanner.components.uplift_models.DoublyRobustLinearUpliftModel
+learning_rate: 0.03
+initial_bias_treatment: -4.2
+initial_bias_control: -4.2
+min_probability: 0.001
+max_probability: 0.999
+treatment_indicator_key: action

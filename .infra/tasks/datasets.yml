@@ -1,0 +1,23 @@
+version: "3"
+
+tasks:
+  datasets:list:
+    desc: List open datasets for experiments
+    cmds:
+      - "{{.PYTHON}} novabanner.datasets list"
+
+  datasets:download:
+    desc: Download dataset archive to data/raw (set DATASET=<slug>)
+    cmds:
+      - "{{.PYTHON}} novabanner.datasets download {{.DATASET}} --output-dir data/raw"
+
+  real:download:criteo:
+    desc: Download Criteo uplift dataset archive to data/raw
+    cmds:
+      - "{{.PYTHON}} novabanner.datasets download criteo_uplift_v2_1 --output-dir data/raw"
+
+  real:download:criteo:curl:
+    desc: Download Criteo uplift dataset with curl fallback
+    cmds:
+      - mkdir -p data/raw
+      - curl -L "https://go.criteo.net/criteo-research-uplift-v2.1.csv.gz" -o data/raw/criteo-research-uplift-v2.1.csv.gz

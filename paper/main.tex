@@ -1,0 +1,149 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+\usepackage[left=30mm,right=15mm,top=20mm,bottom=20mm]{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=blue!55!black,
+  citecolor=black,
+  pdfauthor={ФИО автора},
+  pdftitle={NovaBanner: описание проекта для Junior ML Contest 2026}
+}
+
+\setstretch{1.5}
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlist{nosep,leftmargin=1.25cm,label=--}
+\setlist[enumerate]{label=\arabic*),leftmargin=1.25cm}
+\titleformat{\section}
+  {\bfseries\large}
+  {\thesection}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{0.8\baselineskip}{0.35\baselineskip}
+\titleformat{\subsection}
+  {\bfseries\normalsize}
+  {\thesubsection}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{0.55\baselineskip}{0.2\baselineskip}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcommand{\ProjectAuthor}{ФИО АВТОРА}
+\newcommand{\ProjectRepository}{https://github.com/USERNAME/novabanner}
+\newcommand{\ProjectContribution}{ОПИСАТЬ ЛИЧНЫЙ ВКЛАД В 2--3 ПРЕДЛОЖЕНИЯ}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries NovaBanner: воспроизводимый pipeline генерации и выбора персонализированных рекламных баннеров\par}
+  \vspace{0.35\baselineskip}
+  {\normalsize Описание проекта для Junior ML Contest 2026\par}
+  \vspace{0.25\baselineskip}
+  {\ProjectAuthor\par}
+  \href{\ProjectRepository}{\ProjectRepository}
+\end{center}
+
+\noindent\textbf{Краткое описание.}
+NovaBanner~--- исследовательский прототип системы, которая формирует кандидаты рекламных креативов, проверяет ограничения качества, прогнозирует отклик и выбирает вариант для показа. Проект объединяет CTR-прогнозирование, контекстные бандиты, uplift-моделирование, off-policy evaluation и active learning в одном воспроизводимом контуре. Текущая реализация проверяет прежде всего decision layer: стандартный генератор создаёт синтетические признаки кандидатов, а не готовые изображения. Это ограничение зафиксировано явно и не маскируется под промышленный визуальный сервис.
+
+\section{Задача и продуктовая ценность}
+
+Целевой пользователь системы~--- команда performance-маркетинга или электронной коммерции, которой необходимо выбирать креатив под товар и контекст показа. Ручное создание и сравнение большого числа вариантов плохо масштабируется, а максимизация обычного CTR не гарантирует инкрементального эффекта рекламы. Поэтому задача сформулирована как последовательное принятие решений при неполной обратной связи.
+
+На вход поступают карточка товара, пользовательский сегмент и контекст показа. На выходе система возвращает выбранного кандидата и сохраняет событие с прогнозом, propensity, фактическим откликом и диагностикой ограничений. Прикладная ценность состоит в возможности воспроизводимо сравнивать политики выбора до дорогостоящего онлайн-эксперимента. Целевые продуктовые показатели для дальнейшего пилота~--- incremental CTR, доля допустимых креативов, regret и стоимость получения одного валидного варианта.
+
+\section{Архитектура и методы}
+
+Конвейер реализует следующий цикл:
+\begin{center}
+\small
+контекст \(\rightarrow\) профиль \(\rightarrow\) промпты \(\rightarrow\) кандидаты
+\(\rightarrow\) фильтр качества \(\rightarrow\) reward model
+\(\rightarrow\) bandit policy \(\rightarrow\) логирование и обновление.
+\end{center}
+
+Компоненты изолированы интерфейсами, поэтому профайлер, генератор, фильтр, reward-модель и политика могут заменяться независимо. Базовая политика использует Thompson sampling; также доступен epsilon-greedy вариант. Итоговый score кандидата имеет интерпретируемую структуру
+\[
+S_i = \widehat r_i - \lambda C_i + \alpha \widehat u_i + \beta A_i,
+\]
+где \(\widehat r_i\)~--- прогноз отклика, \(C_i\)~--- штраф за нарушение ограничений, \(\widehat u_i\)~--- оценка причинного uplift, \(A_i\)~--- acquisition bonus для неопределённых и новых вариантов. Коэффициенты и включение блоков задаются конфигурацией.
+
+Реализованы три независимо отключаемых расширения:
+\begin{itemize}
+  \item constrained optimization~--- учёт brand, readability, semantic и safety-ограничений;
+  \item causal uplift~--- оценка дополнительного эффекта относительно контрольного действия;
+  \item active learning~--- бонус за неопределённость и разнообразие кандидатов.
+\end{itemize}
+Для offline-оценки вычисляются IPS, SNIPS и doubly robust estimate~[2]. Доверительные интервалы строятся bootstrap-методом, а конфигурация и случайные seed сохраняются для повторения эксперимента.
+
+\section{Данные и экспериментальный дизайн}
+
+Проверка состоит из двух контуров. Синтетический контур моделирует пользователя, свойства креатива и клик; он нужен для детерминированной регрессии полного pipeline. Реальный replay-контур использует unbiased release Criteo Uplift Prediction Dataset, собранный на incrementality-тестах и содержащий признаки, treatment и отклик~[1]. Выбранное системой действие учитывается только при совпадении с logged treatment, что исключает прямое приписывание ненаблюдаемого результата.
+
+Экспериментальная матрица содержит восемь synthetic ablation-сценариев, два Criteo replay-сценария и четыре семейства sensitivity analysis. Основные сценарии S0/R0 и SABC/RABC выполнены с seed 42, 123 и 2025 по 2000 раундов. Всего сохранены метрики 50 успешных запусков.
+
+\noindent\textbf{Таблица 1~--- Результаты сохранённых запусков}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X l r r r r}
+\toprule
+Контур & Сценарий & CTR & LogLoss & AUC & DR \\
+\midrule
+Synthetic & S0   & \(0{,}1312 \pm 0{,}0220\) & 0,3873 & 0,5451 & 0,1112 \\
+Synthetic & SABC & \(0{,}1277 \pm 0{,}0206\) & 0,3799 & 0,5503 & 0,1083 \\
+Criteo replay & R0   & \(0{,}0135 \pm 0{,}0132\) & 0,3212 & 0,1265 & -0,0292 \\
+Criteo replay & RABC & \(0{,}0057 \pm 0{,}0100\) & 0,3151 & 0,3333 & -0,0395 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Результаты не подтверждают устойчивый рост CTR при одновременном включении A+B+C. Относительно S0 конфигурация SABC снижает LogLoss примерно на 1,9\,\% и повышает AUC примерно на 1,0\,\%, но CTR уменьшается на 2,7\,\%, а regret растёт. В Criteo replay средний match rate равен 3,28\,\% для R0 и 3,07\,\% для RABC: после фильтрации остаётся 65,7 и 61,3 события на seed. AUC определён только в двух R0-запусках и одном RABC-запуске, поэтому его сравнение ненадёжно. Полные агрегаты и метрики всех запусков сохранены в репозитории в \texttt{results/aggregate.csv} и \texttt{results/runs.csv}. Эксперимент подтверждает воспроизводимость контура, но не доказывает продуктовый uplift.
+
+\section{Инженерная реализация}
+
+Проект написан на Python. Hydra управляет конфигурациями и ablation-сценариями, \texttt{uv} фиксирует окружение, а единые интерфейсы отделяют orchestration от реализаций моделей. В репозитории предусмотрены unit-тесты детерминизма и полного запуска, Ruff-проверка, GitHub Actions CI, Taskfile-команды, логирование событий и автоматическая агрегация метрик. Данные, локальные результаты и приватные материалы отделены от кодовой базы через \texttt{.gitignore}.
+
+\section{Личный вклад}
+
+\noindent\colorbox{yellow!25}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{
+\textbf{Перед подачей заменить:} \ProjectContribution.
+Если проект командный, указать собственные модули, эксперименты и инженерные решения.
+}}
+
+\section{Ограничения и развитие}
+
+Главное ограничение~--- отсутствие промышленного visual layer: текущий генератор оперирует признаками кандидатов. Следующие шаги: подключить реальную модель генерации и редактирования изображений через существующий интерфейс; добавить OCR, brand-consistency и safety-проверки; повысить replay coverage; провести online A/B-тест с заранее определённой основной метрикой. До такого теста корректно позиционировать NovaBanner как воспроизводимый ML-стенд и MVP decision layer, а не как доказанную систему роста рекламной эффективности.
+
+\section*{Список использованных источников}
+
+\begin{enumerate}
+  \item Diemert~E., Betlei~A., Renaudin~C., Amini~M.-R. A Large Scale Benchmark for Uplift Modeling~// AdKDD and TargetAd Workshop. 2018. URL: \url{https://ailab.criteo.com/criteo-uplift-prediction-dataset/} (дата обращения: 19.07.2026).
+  \item Dudík~M., Langford~J., Li~L. Doubly Robust Policy Evaluation and Learning~// Proceedings of the 28th International Conference on Machine Learning. 2011. P.~1097--1104. URL: \url{https://arxiv.org/abs/1103.4601} (дата обращения: 19.07.2026).
+  \item Li~L., Chu~W., Langford~J., Schapire~R.~E. A Contextual-Bandit Approach to Personalized News Article Recommendation~// Proceedings of the 19th International Conference on World Wide Web. 2010. P.~661--670.
+  \item Settles~B. Active Learning Literature Survey. Madison: University of Wisconsin--Madison, 2009. 67~p.
+\end{enumerate}
+
+\end{document}

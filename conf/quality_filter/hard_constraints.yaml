@@ -1,0 +1,6 @@
+_target_: novabanner.components.quality_filters.HardConstraintQualityFilter
+min_quality: 0.45
+min_clip_similarity: 0.45
+min_readability: 0.52
+min_brand_score: 0.52
+min_composite_score: 0.55

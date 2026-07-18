@@ -1,0 +1,28 @@
+version: "3"
+
+vars:
+  PYTHON: uv run python -m
+  DATASET: open_bandit_dataset
+
+includes:
+  core:
+    taskfile: .infra/tasks/core.yml
+    flatten: true
+  experiments:
+    taskfile: .infra/tasks/experiments.yml
+    flatten: true
+  datasets:
+    taskfile: .infra/tasks/datasets.yml
+    flatten: true
+  hf:
+    taskfile: .infra/tasks/hf.yml
+    flatten: true
+  analysis:
+    taskfile: .infra/tasks/analysis.yml
+    flatten: true
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list

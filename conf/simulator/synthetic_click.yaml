@@ -1,0 +1,17 @@
+_target_: novabanner.components.simulator.SyntheticClickSimulator
+base_bias: -5.4
+seed: ${seed}
+weights:
+  quality: 1.2
+  clip: 1.0
+  readability: 0.7
+  brand: 0.5
+  match: 0.7
+  attractiveness: 1.0
+placement_bias:
+  feed: 0.12
+  stories: 0.08
+  display: -0.03
+device_bias:
+  mobile: 0.06
+  desktop: -0.01

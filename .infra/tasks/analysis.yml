@@ -1,0 +1,17 @@
+version: "3"
+
+vars:
+  ANALYSIS_OUTPUT: outputs/benchmarks
+  NUM_ROUNDS: 300
+  SEEDS: 42
+
+tasks:
+  analysis:experiments:
+    desc: Run the experiment matrix
+    cmds:
+      - '{{.PYTHON}} scripts.experiments.run_all_experiments --num-rounds {{.NUM_ROUNDS}} --seeds {{.SEEDS}} --output-dir "{{.ANALYSIS_OUTPUT}}"'
+
+  analysis:metrics:
+    desc: Aggregate experiment metrics
+    cmds:
+      - '{{.PYTHON}} scripts.experiments.collect_metrics --runs-index "{{.ANALYSIS_OUTPUT}}/runs_index.csv" --output-dir "{{.ANALYSIS_OUTPUT}}"'

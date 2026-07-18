@@ -1,0 +1,3 @@
+_target_: novabanner.components.generators.CriteoActionGenerator
+base_quality: 0.72
+treatment_lift: 0.03

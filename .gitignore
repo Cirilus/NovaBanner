@@ -1,0 +1,32 @@
+# Local and private files
+.private/
+.claude/
+.omc/
+.DS_Store
+**/.DS_Store
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[oc]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+build/
+dist/
+wheels/
+*.egg-info/
+.venv/
+
+# Runtime artifacts
+outputs/
+multirun/
+artifacts/
+paper/build/
+
+# Datasets
+data/raw/

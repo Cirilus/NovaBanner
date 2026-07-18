@@ -1,0 +1,52 @@
+user_pool_size: 1000
+placements:
+  - feed
+  - stories
+  - display
+
+devices:
+  - mobile
+  - desktop
+
+products:
+  - product_id: pr-001
+    title: Smart Watch Nova X
+    category: electronics
+    image_id: img-watch-001
+    base_attractiveness: 0.62
+  - product_id: pr-002
+    title: Protein Snack Pack
+    category: food
+    image_id: img-snack-002
+    base_attractiveness: 0.55
+  - product_id: pr-003
+    title: Running Shoes Aero
+    category: sport
+    image_id: img-shoes-003
+    base_attractiveness: 0.68
+
+segments:
+  - segment_id: sport
+    style: dynamic
+    tone: energetic
+    palette: ["#0B1F3A", "#2EE6A6", "#FFFFFF"]
+    ctr_bias: 0.12
+    quality_bias: 0.08
+  - segment_id: family
+    style: clean
+    tone: friendly
+    palette: ["#1A3A6E", "#F4F7FB", "#FFC857"]
+    ctr_bias: 0.05
+    quality_bias: 0.04
+  - segment_id: premium
+    style: minimal
+    tone: confident
+    palette: ["#111111", "#D4AF37", "#F7F7F7"]
+    ctr_bias: 0.10
+    quality_bias: 0.06
+  - segment_id: economy
+    style: informative
+    tone: practical
+    palette: ["#114B5F", "#F45B69", "#F9C80E"]
+    ctr_bias: -0.02
+    quality_bias: -0.01

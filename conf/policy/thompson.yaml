@@ -1,0 +1,5 @@
+_target_: novabanner.components.policies.ThompsonSamplingPolicy
+prior_alpha: 1.0
+prior_beta: 1.0
+propensity_mc_samples: 256
+seed: ${seed}

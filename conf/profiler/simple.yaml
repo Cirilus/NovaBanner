@@ -1,0 +1,3 @@
+_target_: novabanner.components.profiler.SimpleEmbeddingProfiler
+embedding_dim: 8
+seed: ${seed}

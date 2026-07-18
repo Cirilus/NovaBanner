@@ -1,0 +1,59 @@
+mode: criteo_replay
+
+dataset_path: data/raw/criteo-research-uplift-v2.1.csv.gz
+
+target_col: visit
+treatment_col: treatment
+propensity_col: ""
+treatment_propensity_fallback: 0.85
+feature_columns:
+  - f0
+  - f1
+  - f2
+  - f3
+  - f4
+  - f5
+  - f6
+  - f7
+  - f8
+  - f9
+  - f10
+  - f11
+max_rows: 200000
+replay_match_only: true
+
+user_pool_size: 1000
+placements:
+  - feed
+  - stories
+  - display
+
+devices:
+  - mobile
+  - desktop
+
+products:
+  - product_id: pr-001
+    title: Smart Watch Nova X
+    category: electronics
+    image_id: img-watch-001
+    base_attractiveness: 0.62
+  - product_id: pr-002
+    title: Protein Snack Pack
+    category: food
+    image_id: img-snack-002
+    base_attractiveness: 0.55
+
+segments:
+  - segment_id: uplift_control
+    style: clean
+    tone: informative
+    palette: ["#1A3A6E", "#F4F7FB", "#FFC857"]
+    ctr_bias: 0.0
+    quality_bias: 0.0
+  - segment_id: uplift_treatment
+    style: dynamic
+    tone: confident
+    palette: ["#0B1F3A", "#2EE6A6", "#FFFFFF"]
+    ctr_bias: 0.0
+    quality_bias: 0.0

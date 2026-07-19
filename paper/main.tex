@@ -18,6 +18,9 @@
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{fancyhdr}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
 
 \hypersetup{
   colorlinks=true,
@@ -119,6 +122,63 @@ Criteo replay & RABC & \(0{,}0057 \pm 0{,}0100\) & 0,3151 & 0,3333 & -0,0395 \\
 \bottomrule
 \end{tabularx}
 \end{center}
+
+На рисунке~\ref{fig:ablation} показаны все восемь synthetic ablation-сценариев. Столбцы отображают среднее по трём seed, линии ошибок~--- стандартное отклонение.
+
+\begin{figure}[htbp]
+\centering
+\begin{singlespace}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.1cm},
+  width=0.48\textwidth,
+  height=4.4cm,
+  ybar,
+  bar width=5.5pt,
+  symbolic x coords={S0,SA,SB,SC,SAB,SAC,SBC,SABC},
+  xtick=data,
+  x tick label style={rotate=45,anchor=east,font=\scriptsize},
+  tick label style={font=\scriptsize},
+  label style={font=\small},
+  grid=major,
+  major grid style={draw=gray!20},
+  axis line style={draw=gray!60},
+  error bars/.cd,
+    y dir=both,
+    y explicit,
+]
+\nextgroupplot[ylabel={CTR},ymin=0.10,ymax=0.16]
+\addplot+[fill=blue!45,draw=blue!75!black]
+coordinates {
+  (S0,0.13119) +- (0,0.02198)
+  (SA,0.12869) +- (0,0.02149)
+  (SB,0.13119) +- (0,0.02198)
+  (SC,0.13119) +- (0,0.02150)
+  (SAB,0.12852) +- (0,0.02077)
+  (SAC,0.12785) +- (0,0.02178)
+  (SBC,0.13119) +- (0,0.02153)
+  (SABC,0.12769) +- (0,0.02064)
+};
+\nextgroupplot[ylabel={LogLoss},ymin=0.33,ymax=0.43]
+\addplot+[fill=orange!55,draw=orange!80!black]
+coordinates {
+  (S0,0.38732) +- (0,0.03705)
+  (SA,0.38234) +- (0,0.03567)
+  (SB,0.38732) +- (0,0.03705)
+  (SC,0.38746) +- (0,0.03600)
+  (SAB,0.38200) +- (0,0.03408)
+  (SAC,0.38051) +- (0,0.03691)
+  (SBC,0.38751) +- (0,0.03616)
+  (SABC,0.37994) +- (0,0.03466)
+};
+\end{groupplot}
+\end{tikzpicture}
+\end{singlespace}
+\refstepcounter{figure}\label{fig:ablation}
+\begin{center}
+Рисунок~\thefigure~--- CTR и LogLoss в synthetic ablation-сценариях
+\end{center}
+\end{figure}
 
 Результаты не подтверждают устойчивый рост CTR при одновременном включении A+B+C. Относительно S0 конфигурация SABC снижает LogLoss примерно на 1,9\,\% и повышает AUC примерно на 1,0\,\%, но CTR уменьшается на 2,7\,\%, а regret растёт. В Criteo replay средний match rate равен 3,28\,\% для R0 и 3,07\,\% для RABC: после фильтрации остаётся 65,7 и 61,3 события на seed. AUC определён только в двух R0-запусках и одном RABC-запуске, поэтому его сравнение ненадёжно. Полные агрегаты и метрики всех запусков сохранены в репозитории в \texttt{results/aggregate.csv} и \texttt{results/runs.csv}. Эксперимент подтверждает воспроизводимость контура, но не доказывает продуктовый uplift.
 

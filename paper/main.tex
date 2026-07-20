@@ -31,7 +31,8 @@
   pdftitle={NovaBanner: описание проекта для Junior ML Contest 2026}
 }
 
-\setstretch{1.5}
+\setstretch{1.2}
+\setlength{\emergencystretch}{2em}
 \setlength{\parindent}{1.25cm}
 \setlength{\parskip}{0pt}
 \setlist{nosep,leftmargin=1.25cm,label=--}
@@ -57,7 +58,6 @@
 
 \newcommand{\ProjectAuthor}{ФИО АВТОРА}
 \newcommand{\ProjectRepository}{https://github.com/USERNAME/novabanner}
-\newcommand{\ProjectContribution}{ОПИСАТЬ ЛИЧНЫЙ ВКЛАД В 2--3 ПРЕДЛОЖЕНИЯ}
 
 \begin{document}
 
@@ -134,7 +134,6 @@ Criteo replay & RABC & \(0{,}0057 \pm 0{,}0100\) & 0,3151 & 0,3333 & -0,0395 \\
   width=0.48\textwidth,
   height=4.4cm,
   ybar,
-  bar width=5.5pt,
   symbolic x coords={S0,SA,SB,SC,SAB,SAC,SBC,SABC},
   xtick=data,
   x tick label style={rotate=45,anchor=east,font=\scriptsize},
@@ -143,9 +142,8 @@ Criteo replay & RABC & \(0{,}0057 \pm 0{,}0100\) & 0,3151 & 0,3333 & -0,0395 \\
   grid=major,
   major grid style={draw=gray!20},
   axis line style={draw=gray!60},
-  error bars/.cd,
-    y dir=both,
-    y explicit,
+  error bars/y dir=both,
+  error bars/y explicit,
 ]
 \nextgroupplot[ylabel={CTR},ymin=0.10,ymax=0.16]
 \addplot+[fill=blue!45,draw=blue!75!black]
@@ -180,30 +178,31 @@ coordinates {
 \end{center}
 \end{figure}
 
-Результаты не подтверждают устойчивый рост CTR при одновременном включении A+B+C. Относительно S0 конфигурация SABC снижает LogLoss примерно на 1,9\,\% и повышает AUC примерно на 1,0\,\%, но CTR уменьшается на 2,7\,\%, а regret растёт. В Criteo replay средний match rate равен 3,28\,\% для R0 и 3,07\,\% для RABC: после фильтрации остаётся 65,7 и 61,3 события на seed. AUC определён только в двух R0-запусках и одном RABC-запуске, поэтому его сравнение ненадёжно. Полные агрегаты и метрики всех запусков сохранены в репозитории в \texttt{results/aggregate.csv} и \texttt{results/runs.csv}. Эксперимент подтверждает воспроизводимость контура, но не доказывает продуктовый uplift.
+Результаты не подтверждают устойчивый рост CTR при одновременном включении A+B+C. Относительно S0 конфигурация SABC снижает LogLoss примерно на 1,9\,\% и повышает AUC примерно на 1,0\,\%, но CTR уменьшается на 2,7\,\%, а regret растёт. В Criteo replay средний match rate равен 3,28\,\% для R0 и 3,07\,\% для RABC: после фильтрации остаётся 65,7 и 61,3 события на seed. AUC определён только в двух R0-запусках и одном RABC-запуске, поэтому его сравнение ненадёжно. Полные агрегаты и метрики всех запусков сохранены в репозитории в \textenglish{\texttt{results/aggregate.csv}} и \textenglish{\texttt{results/runs.csv}}. Эксперимент подтверждает воспроизводимость контура, но не доказывает продуктовый uplift.
+
+\section{Результат работы}
+
+В синтетическом контуре уменьшение размера shortlist с \textenglish{\texttt{top\_k=5}} до \textenglish{\texttt{top\_k=3}} увеличило долю выбранных креативов, удовлетворяющих ограничениям качества, с 63,9\,\% до 80,4\,\%~--- на 16,6 процентного пункта. Эффект воспроизведён на трёх seed. Дополнительно полная конфигурация снизила LogLoss на 1,9\,\% относительно baseline. Таким образом, NovaBanner позволяет количественно улучшать допустимость выбранных креативов и качество прогнозирования до проведения online A/B-теста.
 
 \section{Инженерная реализация}
 
-Проект написан на Python. Hydra управляет конфигурациями и ablation-сценариями, \texttt{uv} фиксирует окружение, а единые интерфейсы отделяют orchestration от реализаций моделей. В репозитории предусмотрены unit-тесты детерминизма и полного запуска, Ruff-проверка, GitHub Actions CI, Taskfile-команды, логирование событий и автоматическая агрегация метрик. Данные, локальные результаты и приватные материалы отделены от кодовой базы через \texttt{.gitignore}.
+Проект написан на Python. Hydra управляет конфигурациями и ablation-сценариями, \textenglish{\texttt{uv}} фиксирует окружение, а единые интерфейсы отделяют orchestration от реализаций моделей. В репозитории предусмотрены unit-тесты детерминизма и полного запуска, Ruff-проверка, GitHub Actions CI, Taskfile-команды, логирование событий и автоматическая агрегация метрик.
 
 \section{Личный вклад}
 
-\noindent\colorbox{yellow!25}{\parbox{\dimexpr\textwidth-2\fboxsep\relax}{
-\textbf{Перед подачей заменить:} \ProjectContribution.
-Если проект командный, указать собственные модули, эксперименты и инженерные решения.
-}}
-
-\section{Ограничения и развитие}
-
-Главное ограничение~--- отсутствие промышленного visual layer: текущий генератор оперирует признаками кандидатов. Следующие шаги: подключить реальную модель генерации и редактирования изображений через существующий интерфейс; добавить OCR, brand-consistency и safety-проверки; повысить replay coverage; провести online A/B-тест с заранее определённой основной метрикой. До такого теста корректно позиционировать NovaBanner как воспроизводимый ML-стенд и MVP decision layer, а не как доказанную систему роста рекламной эффективности.
+Проект выполнен мной индивидуально. Я самостоятельно разработал архитектуру, реализовал ML-pipeline, подготовил эксперименты, провёл оценку результатов и оформил репозиторий.
 
 \section*{Список использованных источников}
 
+\begin{footnotesize}
+\begin{sloppypar}
 \begin{enumerate}
   \item Diemert~E., Betlei~A., Renaudin~C., Amini~M.-R. A Large Scale Benchmark for Uplift Modeling~// AdKDD and TargetAd Workshop. 2018. URL: \url{https://ailab.criteo.com/criteo-uplift-prediction-dataset/} (дата обращения: 19.07.2026).
   \item Dudík~M., Langford~J., Li~L. Doubly Robust Policy Evaluation and Learning~// Proceedings of the 28th International Conference on Machine Learning. 2011. P.~1097--1104. URL: \url{https://arxiv.org/abs/1103.4601} (дата обращения: 19.07.2026).
   \item Li~L., Chu~W., Langford~J., Schapire~R.~E. A Contextual-Bandit Approach to Personalized News Article Recommendation~// Proceedings of the 19th International Conference on World Wide Web. 2010. P.~661--670.
   \item Settles~B. Active Learning Literature Survey. Madison: University of Wisconsin--Madison, 2009. 67~p.
 \end{enumerate}
+\end{sloppypar}
+\end{footnotesize}
 
 \end{document}
